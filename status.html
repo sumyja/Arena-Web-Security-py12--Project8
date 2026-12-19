@@ -1,0 +1,62 @@
+{% extends "workshops/base.html" %}
+
+{% block title %}Check Registration Status — Workshop Registration Portal{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>Check Registration Status</h1>
+        <p class="muted">Enter your 12-character registration reference (e.g. REG-A7C9D2F1).</p>
+    </div>
+</section>
+
+<section class="card form-card">
+    <form class="status-form" method="post" action="{% url 'workshops:registration_status' %}" novalidate>
+        {% csrf_token %}
+        <div class="form-group {% if form.registration_id.errors %}has-error{% endif %}">
+            <label for="{{ form.registration_id.id_for_label }}">{{ form.registration_id.label }}</label>
+            <div class="inline-input-row">
+                {{ form.registration_id }}
+                <button class="btn btn-primary" type="submit">Check status</button>
+            </div>
+            {% if form.registration_id.errors %}
+                <ul class="field-errors">
+                    {% for err in form.registration_id.errors %}
+                        <li>{{ err }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </form>
+
+    {% if not_found_id %}
+        <div class="alert alert-warning">
+            No registration found with ID <strong>{{ not_found_id }}</strong>. Please check your reference and try again.
+        </div>
+    {% endif %}
+
+    {% if registration %}
+        <div class="status-result">
+            <h2>Registration Details</h2>
+            <dl class="detail-grid">
+                <div>
+                    <dt>Registration ID</dt>
+                    <dd><strong>{{ registration.registration_id }}</strong></dd>
+                </div>
+                <div>
+                    <dt>Workshop</dt>
+                    <dd>{{ registration.workshop.title }}</dd>
+                </div>
+                <div>
+                    <dt>Status</dt>
+                    <dd><span class="badge badge-status-{{ registration.status|lower }}">{{ registration.status }}</span></dd>
+                </div>
+                <div>
+                    <dt>Submitted Date</dt>
+                    <dd>{{ registration.submitted_at|date:"F j, Y, g:i a" }}</dd>
+                </div>
+            </dl>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

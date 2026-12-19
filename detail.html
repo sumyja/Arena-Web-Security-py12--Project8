@@ -1,0 +1,58 @@
+{% extends "workshops/base.html" %}
+
+{% block title %}{{ workshop.title }} — Workshop Registration Portal{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'workshops:catalog' %}">&larr; All workshops</a>
+</div>
+
+<article class="card detail-card">
+    <div class="card-top">
+        <span class="code-pill">{{ workshop.code }}</span>
+        {% if workshop.registration_open %}
+            <span class="badge badge-open">Registration Open</span>
+        {% else %}
+            <span class="badge badge-closed">Registration Closed</span>
+        {% endif %}
+    </div>
+
+    <h1>{{ workshop.title }}</h1>
+    <p class="detail-description">{{ workshop.description|linebreaksbr }}</p>
+
+    <dl class="detail-grid">
+        <div>
+            <dt>Workshop Code</dt>
+            <dd>{{ workshop.code }}</dd>
+        </div>
+        <div>
+            <dt>Duration</dt>
+            <dd>{{ workshop.duration }}</dd>
+        </div>
+        <div>
+            <dt>Venue</dt>
+            <dd>{{ workshop.venue }}</dd>
+        </div>
+        <div>
+            <dt>Scheduled Date</dt>
+            <dd>{{ workshop.scheduled_date|date:"F j, Y" }}</dd>
+        </div>
+        <div>
+            <dt>Availability</dt>
+            <dd>{% if workshop.registration_open %}Open for registration{% else %}Closed{% endif %}</dd>
+        </div>
+    </dl>
+
+    {% if workshop.registration_open %}
+        <div class="detail-actions">
+            <a class="btn btn-primary" href="{% url 'workshops:register' %}?workshop={{ workshop.pk }}">
+                Apply for this workshop
+            </a>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">
+            Registration for this workshop is currently closed. New applications are not being accepted.
+        </div>
+    {% endif %}
+</article>
+{% endblock %}

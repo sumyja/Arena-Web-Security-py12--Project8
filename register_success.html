@@ -1,0 +1,45 @@
+{% extends "workshops/base.html" %}
+
+{% block title %}Registration Confirmed — Workshop Registration Portal{% endblock %}
+
+{% block content %}
+<section class="card confirmation-card">
+    <div class="alert alert-success">
+        Your workshop registration has been received.
+    </div>
+
+    <h1>Registration Submitted</h1>
+    <p class="muted">
+        Please save your registration ID below. You will need it to check your application status.
+    </p>
+
+    <div class="ref-box">
+        <span class="ref-label">Your Registration ID</span>
+        <strong class="ref-value">{{ registration.registration_id }}</strong>
+    </div>
+
+    <dl class="detail-grid">
+        <div>
+            <dt>Workshop</dt>
+            <dd>{{ registration.workshop.title }} ({{ registration.workshop.code }})</dd>
+        </div>
+        <div>
+            <dt>Applicant Name</dt>
+            <dd>{{ registration.full_name }}</dd>
+        </div>
+        <div>
+            <dt>Initial Status</dt>
+            <dd><span class="badge badge-status-{{ registration.status|lower }}">{{ registration.status }}</span></dd>
+        </div>
+        <div>
+            <dt>Submitted At</dt>
+            <dd>{{ registration.submitted_at|date:"F j, Y, g:i a" }}</dd>
+        </div>
+    </dl>
+
+    <div class="detail-actions">
+        <a class="btn btn-primary" href="{% url 'workshops:registration_status' %}">Check Registration Status</a>
+        <a class="btn btn-secondary" href="{% url 'workshops:catalog' %}">Back to Workshops</a>
+    </div>
+</section>
+{% endblock %}

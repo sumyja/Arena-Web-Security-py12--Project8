@@ -1,0 +1,52 @@
+{% extends "workshops/base.html" %}
+
+{% block title %}Register — Workshop Registration Portal{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>Workshop Registration</h1>
+        <p class="muted">Complete the form below to submit your application.</p>
+    </div>
+</section>
+
+<section class="card form-card">
+    {% if closed_notice %}
+        <div class="alert alert-warning">{{ closed_notice }}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'workshops:register' %}" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                {% for err in form.non_field_errors %}
+                    <p>{{ err }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group {% if field.errors %}has-error{% endif %}">
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {% if field.field.required %}<span class="req">*</span>{% endif %}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                    <ul class="field-errors">
+                        {% for err in field.errors %}
+                            <li>{{ err }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Submit Registration</button>
+            <a class="btn btn-secondary" href="{% url 'workshops:catalog' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
